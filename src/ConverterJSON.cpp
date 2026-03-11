@@ -8,7 +8,7 @@ std::vector<std::string> ConverterJSON::GetTextDocuments() {
     std::vector<std::string> contents;
     std::ifstream configFile("config.json");
     if (!configFile.is_open()) {
-        std::cerr << "config file is empty" << std::endl;
+        std::cerr << "config file not found" << std::endl;
         return contents;
     }
 
@@ -78,6 +78,14 @@ void ConverterJSON::putAnswers(const std::vector<std::vector<RelativeIndex>>& an
     }
 
     result_json["answers"] = answers_node;
+
     std::ofstream file("answers.json");
+
+    if (!file.is_open()) {
+        std::cerr << "Error: Cannot open answers.json for writing. Check permissions or disk space." << std::endl;
+        return;
+    }
+
     file << result_json.dump(4);
+    file.close();
 }
